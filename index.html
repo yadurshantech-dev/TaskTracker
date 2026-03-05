@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#58cc02" />
+  <link rel="icon" type="img/png" href="/icon.png">
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+<div class="app-wrap">
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <header class="app-header">
+    <span class="app-logo">🐦 TaskBird</span>
+    <div class="header-actions">
+      <button class="icon-btn" id="header-dark-toggle" title="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ── Bird Mascot ────────────────────────────────── -->
+  <section class="bird-section">
+    <div class="bird-wrap idle" id="bird-mascot" onclick="BirdMascot.setState('excited')">
+      <svg id="bird-body" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shadow -->
+        <ellipse cx="100" cy="188" rx="40" ry="8" fill="rgba(0,0,0,0.12)"/>
+        <!-- Tail feathers -->
+        <ellipse cx="65" cy="145" rx="14" ry="28" fill="#3aa801" transform="rotate(-30 65 145)"/>
+        <ellipse cx="55" cy="148" rx="12" ry="24" fill="#46a302" transform="rotate(-45 55 148)"/>
+        <!-- Body -->
+        <ellipse cx="100" cy="130" rx="52" ry="55" fill="#58cc02"/>
+        <!-- Belly -->
+        <ellipse cx="105" cy="142" rx="30" ry="32" fill="#89e219"/>
+        <!-- Wings left -->
+        <ellipse cx="52" cy="118" rx="20" ry="32" fill="#46a302" transform="rotate(15 52 118)"/>
+        <!-- Wings right -->
+        <ellipse cx="148" cy="118" rx="20" ry="32" fill="#46a302" transform="rotate(-15 148 118)"/>
+        <!-- Head -->
+        <circle cx="100" cy="78" r="42" fill="#58cc02"/>
+        <!-- Ear tufts -->
+        <polygon points="80,42 72,20 90,38" fill="#46a302"/>
+        <polygon points="120,42 128,20 110,38" fill="#46a302"/>
+        <!-- Face white -->
+        <ellipse cx="100" cy="84" rx="32" ry="28" fill="#f0f8e8"/>
+        <!-- Eye sockets -->
+        <circle cx="86" cy="76" r="13" fill="white"/>
+        <circle cx="114" cy="76" r="13" fill="white"/>
+        <!-- Pupils -->
+        <circle class="bird-eye" cx="88" cy="76" r="8" fill="#1a1a2e"/>
+        <circle class="bird-eye" cx="116" cy="76" r="8" fill="#1a1a2e"/>
+        <!-- Eye shine -->
+        <circle cx="91" cy="73" r="3" fill="white"/>
+        <circle cx="119" cy="73" r="3" fill="white"/>
+        <!-- Beak -->
+        <polygon points="100,90 92,102 108,102" fill="#ff9600"/>
+        <polygon points="92,102 100,98 108,102" fill="#cc7700"/>
+        <!-- Cheek blush -->
+        <ellipse cx="76" cy="90" rx="8" ry="5" fill="rgba(255,100,100,0.25)"/>
+        <ellipse cx="124" cy="90" rx="8" ry="5" fill="rgba(255,100,100,0.25)"/>
+        <!-- Feet -->
+        <g fill="#ff9600">
+          <rect x="85" y="178" width="8" height="14" rx="4"/>
+          <rect x="107" y="178" width="8" height="14" rx="4"/>
+          <rect x="78" y="186" width="10" height="5" rx="3"/>
+          <rect x="82" y="189" width="10" height="5" rx="3"/>
+          <rect x="100" y="186" width="10" height="5" rx="3"/>
+          <rect x="104" y="189" width="10" height="5" rx="3"/>
+        </g>
+        <!-- Wing feather details -->
+        <line x1="48" y1="108" x2="55" y2="130" stroke="#3aa801" stroke-width="2" stroke-linecap="round"/>
+        <line x1="54" y1="104" x2="58" y2="128" stroke="#3aa801" stroke-width="2" stroke-linecap="round"/>
+        <line x1="152" y1="108" x2="145" y2="130" stroke="#3aa801" stroke-width="2" stroke-linecap="round"/>
+        <line x1="146" y1="104" x2="142" y2="128" stroke="#3aa801" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="bird-message" id="bird-message">Ready to tackle tasks! 🐦</div>
+  </section>
+
+  <!-- ── Stats Bar ──────────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="stat-chip">
+      <span class="stat-value">
+        <span id="streak-fire">🔥</span>
+        <span id="streak-count">0</span>
+      </span>
+      <span class="stat-label">Day Streak</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-value" id="today-done">0</span>
+      <span class="stat-label">Today Done</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-value" id="total-done">0</span>
+      <span class="stat-label">Total Done</span>
+    </div>
+  </div>
+
+  <!-- ── Progress Cards ─────────────────────────────── -->
+  <div class="progress-cards">
+    <!-- XP / Level -->
+    <div class="progress-card">
+      <div class="level-info">
+        <div class="level-badge" id="level-badge">1</div>
+        <span id="level-title">Beginner</span>
+      </div>
+      <h4>XP Progress</h4>
+      <div class="bar-track">
+        <div class="bar-fill xp-bar-fill" id="xp-bar-fill" style="width:0%"></div>
+      </div>
+      <div class="bar-label">
+        <span id="xp-text">0 / 50 XP</span>
+      </div>
+    </div>
+    <!-- Daily Goal -->
+    <div class="progress-card">
+      <h4>Daily Goal 🎯</h4>
+      <h4 style="font-size:1.3rem;font-family:'Fredoka One',cursive;color:var(--green);margin-bottom:8px;">
+        <span id="daily-goal-num">5</span> Tasks
+      </h4>
+      <div class="bar-track">
+        <div class="bar-fill daily-bar-fill" id="daily-bar-fill" style="width:0%"></div>
+      </div>
+      <div class="bar-label">
+        <span id="daily-progress-text">0 / 5 tasks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Extras ─────────────────────────────────────── -->
+  <div class="extras-row">
+    <button class="mystery-box" id="mystery-box">
+      <span class="box-icon">🎁</span>
+      <div class="box-text">Mystery<br>Reward</div>
+    </button>
+    <button class="focus-btn-card" id="btn-focus">
+      <span class="box-icon">⏱️</span>
+      <div class="box-text">Focus<br>Mode</div>
+    </button>
+  </div>
+
+  <!-- ── Add Task ────────────────────────────────────── -->
+  <section class="add-task-section">
+    <h3>➕ New Task</h3>
+    <form id="add-task-form">
+      <div class="input-row">
+        <input
+          id="task-input"
+          class="task-input"
+          type="text"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+          maxlength="120"
+          required
+        />
+        <select id="task-size" class="size-select" title="Task size">
+          <option value="small">Small</option>
+          <option value="medium" selected>Medium</option>
+          <option value="large">Large</option>
+        </select>
+        <button type="submit" class="btn-add">Add</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ── Task List ───────────────────────────────────── -->
+  <section class="task-list-section">
+    <h3>📋 Tasks</h3>
+    <div id="task-list"></div>
+  </section>
+
+</div><!-- /app-wrap -->
+
+<!-- ── Bottom Nav ─────────────────────────────────────── -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Home</span>
+  </button>
+  <button class="nav-btn" data-page="achievements" onclick="window.location.href='pages/achievements.html'">
+    <span class="nav-icon">🏆</span>
+    <span class="nav-label">Badges</span>
+  </button>
+  <button class="nav-btn" data-page="settings" onclick="window.location.href='pages/settings.html'">
+    <span class="nav-icon">⚙️</span>
+    <span class="nav-label">Settings</span>
+  </button>
+</nav>
+
+<!-- ── Focus Overlay ──────────────────────────────────── -->
+<div class="focus-overlay" id="focus-overlay">
+  <button id="focus-close">✕</button>
+  <div class="focus-panel">
+    <h2>🧘 Focus Mode</h2>
+    <p>25-minute Pomodoro session. Stay in the zone!</p>
+    <div class="focus-circle">
+      <svg class="focus-svg" viewBox="0 0 200 200">
+        <circle class="focus-arc-bg" cx="100" cy="100" r="90"/>
+        <circle class="focus-arc" id="focus-arc" cx="100" cy="100" r="90"/>
+      </svg>
+      <div id="focus-timer">25:00</div>
+    </div>
+    <div class="focus-actions">
+      <button id="focus-btn-start">Start</button>
+      <button id="focus-btn-pause">Pause</button>
+      <button id="focus-btn-reset">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Scripts ─────────────────────────────────────────── -->
+<script src="js/storage.js"></script>
+<script src="js/xp.js"></script>
+<script src="js/streak.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/bird.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  // Update today/total counters on load
+  document.addEventListener('DOMContentLoaded', () => {
+    const stats = Stats.getData();
+    const todayEl = document.getElementById('today-done');
+    const totalEl = document.getElementById('total-done');
+    if (todayEl) todayEl.textContent = Stats.getTodayCount();
+    if (totalEl) totalEl.textContent = stats.totalCompleted;
+
+    // Override Stats.recordComplete to also refresh counters
+    const origRecord = Stats.recordComplete;
+    Stats.recordComplete = function() {
+      origRecord();
+      const s = Stats.getData();
+      if (todayEl) todayEl.textContent = Stats.getTodayCount();
+      if (totalEl) totalEl.textContent = s.totalCompleted;
+    };
+  });
+</script>
+
+</body>
+</html>

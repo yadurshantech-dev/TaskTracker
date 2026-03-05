@@ -1,0 +1,236 @@
+/* animations.css — All keyframes and animated class styles */
+
+/* ── Bird idle bounce ─────────────────────────────────── */
+@keyframes bird-idle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%       { transform: translateY(-6px) rotate(-2deg); }
+  75%       { transform: translateY(-3px) rotate(2deg); }
+}
+
+@keyframes bird-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95%            { transform: scaleY(0.1); }
+}
+
+@keyframes bird-happy {
+  0%   { transform: scale(1) rotate(0deg); }
+  20%  { transform: scale(1.15) rotate(-5deg); }
+  40%  { transform: scale(1.15) rotate(5deg); }
+  60%  { transform: scale(1.1) rotate(-3deg); }
+  80%  { transform: scale(1.05) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes bird-celebrating {
+  0%   { transform: scale(1) translateY(0); }
+  20%  { transform: scale(1.2) translateY(-20px) rotate(-8deg); }
+  40%  { transform: scale(1.2) translateY(-20px) rotate(8deg); }
+  60%  { transform: scale(1.15) translateY(-10px) rotate(-4deg); }
+  80%  { transform: scale(1.1) translateY(-5px) rotate(4deg); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes bird-sad {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(4px) rotate(-5deg); }
+}
+
+/* ── Task card appear ─────────────────────────────────── */
+@keyframes slideInCard {
+  from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── XP float ─────────────────────────────────────────── */
+@keyframes xpFloat {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  60%  { opacity: 1; transform: translateY(-40px) scale(1.2); }
+  100% { opacity: 0; transform: translateY(-70px) scale(0.9); }
+}
+
+/* ── Confetti ─────────────────────────────────────────── */
+@keyframes confettiFall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── Progress bar fill ────────────────────────────────── */
+@keyframes barPulse {
+  0%, 100% { filter: brightness(1); }
+  50%       { filter: brightness(1.15); }
+}
+
+/* ── Badge unlock ─────────────────────────────────────── */
+@keyframes badgeUnlock {
+  0%   { transform: scale(0.5) rotate(-15deg); opacity: 0; }
+  60%  { transform: scale(1.2) rotate(5deg);  opacity: 1; }
+  80%  { transform: scale(0.95) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg);    opacity: 1; }
+}
+
+/* ── Streak fire ──────────────────────────────────────── */
+@keyframes fireFlicker {
+  0%, 100% { filter: hue-rotate(0deg) brightness(1); transform: scaleY(1); }
+  25%       { filter: hue-rotate(10deg) brightness(1.2); transform: scaleY(1.05); }
+  50%       { filter: hue-rotate(-5deg) brightness(0.95); transform: scaleY(0.97); }
+  75%       { filter: hue-rotate(8deg) brightness(1.1); transform: scaleY(1.03); }
+}
+
+/* ── Button bounce hover ──────────────────────────────── */
+@keyframes btnBounce {
+  0%, 100% { transform: scale(1); }
+  40%       { transform: scale(1.08); }
+  70%       { transform: scale(0.96); }
+}
+
+/* ── Achievement toast ────────────────────────────────── */
+@keyframes toastIn {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes toastOut {
+  from { transform: translateX(0);    opacity: 1; }
+  to   { transform: translateX(110%); opacity: 0; }
+}
+
+/* ── Pop message ──────────────────────────────────────── */
+@keyframes msgPop {
+  0%   { transform: scale(0.8) translateY(4px); opacity: 0; }
+  60%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* ── Sparkle ──────────────────────────────────────────── */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50%       { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+/* ── Mystery box shake ────────────────────────────────── */
+@keyframes boxShake {
+  0%, 100% { transform: rotate(0deg); }
+  20%       { transform: rotate(-8deg) scale(1.05); }
+  40%       { transform: rotate(8deg) scale(1.1); }
+  60%       { transform: rotate(-5deg) scale(1.05); }
+  80%       { transform: rotate(5deg); }
+}
+
+@keyframes boxOpen {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.3) rotate(10deg); }
+  100% { transform: scale(1.2); }
+}
+
+/* ── Pulse ring ───────────────────────────────────────── */
+@keyframes pulseRing {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(88,204,2,0.5); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 14px rgba(88,204,2,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(88,204,2,0); }
+}
+
+/* ── Glow task complete ───────────────────────────────── */
+@keyframes taskGlow {
+  0%   { box-shadow: 0 0 0 0 rgba(88,204,2,0.6); }
+  50%  { box-shadow: 0 0 24px 8px rgba(88,204,2,0.3); }
+  100% { box-shadow: var(--card-shadow); }
+}
+
+/* ── Focus arc dash ───────────────────────────────────── */
+@keyframes arcPulse {
+  0%, 100% { stroke-opacity: 1; }
+  50%       { stroke-opacity: 0.7; }
+}
+
+/* ── Page fade in ─────────────────────────────────────── */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Applied animation classes ────────────────────────── */
+
+.bird-wrap.idle   #bird-body { animation: bird-idle 3s ease-in-out infinite; }
+.bird-wrap.idle   .bird-eye  { animation: bird-blink 4s ease-in-out infinite; }
+.bird-wrap.happy            { animation: bird-happy 0.6s ease forwards; }
+.bird-wrap.celebrating      { animation: bird-celebrating 0.8s ease forwards; }
+.bird-wrap.sad              { animation: bird-sad 1.5s ease-in-out infinite; }
+.bird-wrap.excited          { animation: bird-celebrating 0.5s ease forwards 0s, bird-happy 0.5s ease forwards 0.5s; }
+
+.task-card { animation: slideInCard 0.35s cubic-bezier(.22,1,.36,1) both; }
+.task-card.completed { animation: taskGlow 0.6s ease; }
+
+.xp-float {
+  position: fixed;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #58cc02;
+  pointer-events: none;
+  z-index: 9999;
+  animation: xpFloat 1.2s ease-out forwards;
+  text-shadow: 0 2px 8px rgba(88,204,2,.4);
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -10px;
+  z-index: 9998;
+  pointer-events: none;
+  animation: confettiFall linear forwards;
+}
+
+#streak-fire.active { animation: fireFlicker 0.8s ease-in-out infinite; }
+
+.badge-card.unlocked { animation: badgeUnlock 0.5s cubic-bezier(.22,1,.36,1) both; }
+
+.achievement-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 80px;
+  background: white;
+  border-radius: 16px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.18);
+  z-index: 9990;
+  transform: translateX(110%);
+  transition: transform 0.4s cubic-bezier(.22,1,.36,1), opacity 0.4s;
+  border-left: 5px solid #58cc02;
+  font-family: inherit;
+}
+.achievement-toast.show { transform: translateX(0); }
+.achievement-toast-icon { font-size: 2rem; }
+.achievement-toast strong { display: block; color: #58cc02; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.achievement-toast span  { font-weight: 700; font-size: 0.95rem; }
+
+.bird-message.pop { animation: msgPop 0.4s cubic-bezier(.22,1,.36,1) both; }
+
+.mystery-box.open { animation: boxOpen 0.4s ease forwards; }
+
+.btn:active  { transform: scale(0.96); }
+
+.xp-bar-fill, .daily-bar-fill {
+  animation: barPulse 2s ease-in-out infinite;
+}
+
+.simple-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #333;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(.22,1,.36,1);
+  z-index: 9995;
+  white-space: nowrap;
+}
+.simple-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
